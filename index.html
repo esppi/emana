@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMANA · El Mundo Mágico de Aleja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Pacifico&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lila-1:#f5e9ff;
+    --lila-2:#e3c9ff;
+    --lila-3:#c99bff;
+    --lila-4:#a566ec;
+    --lila-5:#7a3bd0;
+    --lila-6:#432079;
+    --rosa:#ff9ed8;
+    --rosa-2:#ffc5e8;
+    --menta:#b8f3d9;
+    --cielo:#bfe4ff;
+    --amarillo:#fff28a;
+    --naranja:#ffb584;
+    --ink:#2a0f5f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden}
+  body{
+    font-family:'Fredoka', system-ui, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 700px at 80% -10%, #ffd1f4 0%, transparent 60%),
+      radial-gradient(900px 600px at -10% 20%, #d5b6ff 0%, transparent 60%),
+      radial-gradient(1200px 800px at 50% 120%, #ffe6ff 0%, transparent 60%),
+      linear-gradient(180deg, #f8ecff 0%, #ecd6ff 40%, #d9b8ff 100%);
+    min-height:100vh;
+    background-attachment: fixed;
+    overflow-x:hidden;
+  }
+
+  /* ───── SPARKLES GLOBAL ───── */
+  .sparkle-layer{
+    position:fixed; inset:0; pointer-events:none; z-index:2;
+  }
+  .sparkle{
+    position:absolute; width:14px; height:14px;
+    background: radial-gradient(circle, #fff 0 35%, transparent 70%);
+    filter: drop-shadow(0 0 6px #fff);
+    animation: twinkle 2.8s ease-in-out infinite;
+  }
+  .sparkle::before, .sparkle::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(90deg, transparent 45%, #fff 50%, transparent 55%);
+  }
+  .sparkle::after{ transform: rotate(90deg); }
+  @keyframes twinkle{
+    0%,100%{ transform: scale(.3) rotate(0deg); opacity:.2 }
+    50%{ transform: scale(1) rotate(180deg); opacity:1 }
+  }
+
+  /* ───── NAV ───── */
+  nav.top{
+    position:fixed; top:18px; left:50%; transform:translateX(-50%);
+    z-index:50;
+    display:flex; gap:6px; align-items:center;
+    padding:8px 10px;
+    background: rgba(255,255,255,.55);
+    backdrop-filter: blur(14px);
+    border:2px solid rgba(255,255,255,.85);
+    border-radius:999px;
+    box-shadow: 0 10px 40px rgba(122,59,208,.25), inset 0 0 0 1px rgba(255,255,255,.6);
+  }
+  nav.top .logo{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Pacifico', cursive; font-size:22px;
+    background: linear-gradient(90deg,#ff6bcf,#a566ec,#6bc3ff,#8cf3b1,#ffcf6b,#ff6bcf);
+    background-size: 300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    padding:4px 14px 4px 8px;
+    animation: rainbowText 6s linear infinite;
+  }
+  @keyframes rainbowText{ to{ background-position: 300% 0 } }
+  nav.top a{
+    text-decoration:none; color:var(--lila-6);
+    font-weight:600; padding:8px 14px; border-radius:999px;
+    font-size:14px; letter-spacing:.02em;
+    transition: all .2s;
+  }
+  nav.top a:hover{ background: var(--lila-3); color:#fff; transform: translateY(-1px) }
+  nav.top .cart{
+    background: linear-gradient(135deg, #ff6bcf, #a566ec);
+    color:#fff !important;
+    box-shadow: 0 6px 18px rgba(165,102,236,.45);
+  }
+  nav.top .cart:hover{ background: linear-gradient(135deg, #a566ec, #ff6bcf) }
+
+  /* ───── HERO ───── */
+  .hero{
+    position:relative; min-height: 100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding: 120px 24px 60px;
+    z-index: 3;
+  }
+  .hero .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    background: rgba(255,255,255,.7);
+    border:2px solid #fff;
+    padding: 8px 18px; border-radius:999px;
+    font-weight:600; color:var(--lila-5); font-size:14px;
+    box-shadow: 0 6px 20px rgba(165,102,236,.25);
+    margin-bottom: 18px;
+  }
+  .eyebrow .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:#ff6bcf; box-shadow: 0 0 10px #ff6bcf;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse{ 50%{ transform: scale(1.6); opacity:.6 } }
+
+  h1.emana{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size: clamp(80px, 16vw, 260px);
+    line-height:.85;
+    letter-spacing:-.04em;
+    background: linear-gradient(180deg, #fff 0%, #ffc5e8 35%, #a566ec 70%, #432079 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:
+      0 6px 0 rgba(67,32,121,.15),
+      0 20px 50px rgba(122,59,208,.4);
+    filter: drop-shadow(0 10px 20px rgba(165,102,236,.4));
+    margin: 6px 0 14px;
+    position:relative;
+  }
+  h1.emana .letter{
+    display:inline-block;
+    animation: bob 3s ease-in-out infinite;
+    transform-origin: 50% 80%;
+  }
+  h1.emana .letter:nth-child(1){ animation-delay:.0s }
+  h1.emana .letter:nth-child(2){ animation-delay:.12s }
+  h1.emana .letter:nth-child(3){ animation-delay:.24s }
+  h1.emana .letter:nth-child(4){ animation-delay:.36s }
+  h1.emana .letter:nth-child(5){ animation-delay:.48s }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0) rotate(0) }
+    50%{ transform: translateY(-14px) rotate(-3deg) }
+  }
+
+  .hero .tag{
+    font-family:'Pacifico', cursive;
+    font-size: clamp(22px, 3.2vw, 42px);
+    color:#fff;
+    background: linear-gradient(90deg,#ff6bcf,#a566ec);
+    padding: 10px 26px; border-radius: 999px;
+    display:inline-block;
+    box-shadow: 0 10px 30px rgba(165,102,236,.5), inset 0 -4px 0 rgba(67,32,121,.25);
+    transform: rotate(-2deg);
+    margin-bottom: 10px;
+  }
+  .hero .sub{
+    font-family:'Pacifico', cursive;
+    font-size: clamp(28px, 4.2vw, 56px);
+    color:var(--lila-6);
+    margin-top: 6px;
+    text-shadow: 0 3px 0 #fff, 0 6px 20px rgba(165,102,236,.35);
+  }
+  .hero .desc{
+    max-width: 640px;
+    margin: 26px auto 30px;
+    color: var(--lila-6);
+    font-size: 18px;
+    line-height:1.6;
+    font-weight:500;
+  }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center }
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    font-family:inherit; font-weight:600; font-size:17px;
+    padding: 16px 30px; border-radius: 999px;
+    display:inline-flex; align-items:center; gap:10px;
+    transition: transform .15s, box-shadow .2s;
+    text-decoration:none;
+  }
+  .btn.primary{
+    background: linear-gradient(135deg,#ff6bcf 0%, #a566ec 55%, #6bc3ff 100%);
+    color:#fff;
+    box-shadow: 0 12px 30px rgba(165,102,236,.5), inset 0 -4px 0 rgba(67,32,121,.25);
+  }
+  .btn.primary:hover{ transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 40px rgba(165,102,236,.6) }
+  .btn.ghost{
+    background: #fff; color:var(--lila-5);
+    border:2px solid var(--lila-3);
+    box-shadow: 0 6px 0 var(--lila-3);
+  }
+  .btn.ghost:hover{ transform: translateY(-2px); box-shadow: 0 8px 0 var(--lila-3) }
+
+  /* floating cloud shapes */
+  .cloud{
+    position:absolute; border-radius:100px;
+    background: linear-gradient(180deg, #fff, #ffe1f6);
+    box-shadow: 0 18px 50px rgba(165,102,236,.25);
+    z-index: 1;
+    animation: drift 18s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{ transform: translate(0,0) }
+    50%{ transform: translate(30px,-16px) }
+  }
+
+  /* rainbow arc hero */
+  .hero-rainbow{
+    position:absolute; left:50%; top: 74%;
+    transform: translate(-50%,-50%);
+    width: min(1400px, 130vw);
+    height: 600px;
+    pointer-events:none;
+    z-index:0;
+    opacity:.7;
+  }
+
+  /* hero unicorn center */
+  .hero-uni{
+    position: relative;
+    margin-top: 38px;
+    width: 320px; height: 320px;
+    animation: floaty 5s ease-in-out infinite;
+    z-index: 4;
+  }
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) rotate(-3deg) }
+    50%{ transform: translateY(-20px) rotate(3deg) }
+  }
+
+  /* ───── SECTIONS ───── */
+  section{ position:relative; z-index: 3; padding: 90px 24px }
+  .container{ max-width: 1200px; margin: 0 auto }
+  .eyebrow-sec{
+    display:inline-block;
+    background:#fff; color:var(--lila-5);
+    padding:8px 18px; border-radius:999px;
+    font-weight:600; font-size:13px; letter-spacing:.14em;
+    text-transform:uppercase;
+    box-shadow: 0 6px 20px rgba(165,102,236,.2);
+    border:2px solid var(--lila-2);
+    margin-bottom: 14px;
+  }
+  h2{
+    font-family:'Fredoka', sans-serif; font-weight:700;
+    font-size: clamp(42px, 6vw, 88px);
+    line-height:.95; letter-spacing:-.02em;
+    color: var(--lila-6);
+    text-shadow: 0 3px 0 #fff;
+    margin-bottom: 16px;
+  }
+  h2 .accent{
+    background: linear-gradient(90deg,#ff6bcf,#a566ec,#6bc3ff);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .section-head{ text-align:center; margin-bottom: 50px }
+  .section-head p{
+    color: var(--lila-6); font-size:18px; font-weight:500;
+    max-width: 640px; margin: 0 auto;
+  }
+
+  /* grid de productos */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+  }
+  .card{
+    background: #fff;
+    border-radius: 28px;
+    padding: 18px 18px 22px;
+    border: 2px solid #fff;
+    box-shadow: 0 20px 50px rgba(122,59,208,.18);
+    transition: transform .25s, box-shadow .25s;
+    position:relative;
+    overflow: hidden;
+  }
+  .card::before{
+    content:""; position:absolute; inset:-2px -2px auto -2px; height: 70%;
+    background: linear-gradient(180deg, var(--bg1,#ffe1f6), var(--bg2,#e9ccff));
+    border-radius: 28px 28px 60% 60% / 28px 28px 40% 40%;
+    z-index:0;
+  }
+  .card:hover{ transform: translateY(-8px) rotate(-1deg); box-shadow: 0 30px 70px rgba(122,59,208,.3) }
+  .card .img{
+    position: relative; z-index:1;
+    height: 220px; display:flex; align-items:center; justify-content:center;
+    margin-bottom: 14px;
+  }
+  .card .img .mini-uni, .card .img .bag{
+    filter: drop-shadow(0 14px 20px rgba(122,59,208,.3));
+    animation: wiggle 4s ease-in-out infinite;
+  }
+  .card:nth-child(odd) .img svg{ animation-delay:-2s }
+  @keyframes wiggle{
+    0%,100%{ transform: rotate(-4deg) translateY(0) }
+    50%{ transform: rotate(4deg) translateY(-6px) }
+  }
+  .card h3{
+    font-size: 22px; color: var(--lila-6); font-weight:600;
+    position:relative; z-index:1;
+  }
+  .card .sub{
+    font-size: 14px; color: var(--lila-5); font-weight:500;
+    margin-top: 2px; position:relative; z-index:1;
+  }
+  .card .foot{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top: 14px; position:relative; z-index:1;
+  }
+  .price{
+    font-size: 22px; font-weight:700; color: var(--lila-6);
+  }
+  .price small{ font-size: 13px; color: var(--lila-4); font-weight:500 }
+  .buy{
+    appearance:none; border:none; cursor:pointer;
+    background: linear-gradient(135deg,#ff6bcf,#a566ec);
+    color:#fff; font-weight:600; font-family:inherit;
+    padding: 10px 16px; border-radius:999px;
+    font-size:14px;
+    box-shadow: 0 8px 18px rgba(165,102,236,.45);
+    transition: transform .15s;
+  }
+  .buy:hover{ transform: scale(1.08) }
+  .badge{
+    position:absolute; top:14px; right:14px; z-index:2;
+    background:#fff; color:var(--lila-5);
+    font-weight:700; font-size: 11px; padding: 6px 10px;
+    border-radius:999px; letter-spacing:.1em;
+    box-shadow: 0 6px 14px rgba(165,102,236,.3);
+    border:2px solid var(--lila-2);
+    text-transform: uppercase;
+  }
+  .badge.pink{ color:#e84ba8; border-color:#ffc5e8 }
+  .badge.blue{ color:#3d8fd9; border-color:#bfe4ff }
+
+  /* bolso showcase */
+  .showcase{
+    position:relative;
+    background: linear-gradient(135deg, #fff 0%, #f5e9ff 100%);
+    border-radius: 40px;
+    padding: 60px;
+    display:grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items:center;
+    border: 3px solid #fff;
+    box-shadow: 0 30px 80px rgba(122,59,208,.25);
+    overflow:hidden;
+  }
+  .showcase::before{
+    content:""; position:absolute; right:-120px; top:-120px;
+    width:400px; height:400px; border-radius:50%;
+    background: radial-gradient(circle, #ffc5e8 0%, transparent 70%);
+  }
+  .showcase::after{
+    content:""; position:absolute; left:-80px; bottom:-80px;
+    width:300px; height:300px; border-radius:50%;
+    background: radial-gradient(circle, #c99bff 0%, transparent 70%);
+  }
+  .showcase .copy{ position:relative; z-index:1 }
+  .showcase .copy .mini{
+    display:inline-block;
+    background: linear-gradient(90deg,#ff6bcf,#a566ec);
+    color:#fff; padding: 6px 14px; border-radius:999px;
+    font-weight:600; font-size:12px; letter-spacing:.15em; text-transform:uppercase;
+    margin-bottom: 14px;
+  }
+  .showcase h3{
+    font-family:'Fredoka', sans-serif; font-size: clamp(36px, 5vw, 64px);
+    color: var(--lila-6); line-height:.95; letter-spacing:-.02em;
+    margin-bottom: 16px;
+  }
+  .showcase h3 em{
+    font-style:normal;
+    background: linear-gradient(90deg,#ff6bcf,#a566ec,#6bc3ff);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .showcase p{ color: var(--lila-6); font-size: 17px; line-height:1.6; margin-bottom: 22px; font-weight:500 }
+  .features{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom: 24px }
+  .feat{
+    background:#fff; border:2px solid var(--lila-2);
+    padding:8px 14px; border-radius:999px;
+    font-size:14px; font-weight:500; color:var(--lila-6);
+    display:inline-flex; gap:8px; align-items:center;
+  }
+  .feat::before{ content:"✦"; color:#ff6bcf }
+  .showcase .img{
+    position:relative; z-index:1;
+    display:flex; align-items:center; justify-content:center;
+    height: 420px;
+  }
+  .showcase .img svg{
+    filter: drop-shadow(0 30px 40px rgba(122,59,208,.35));
+    animation: sway 6s ease-in-out infinite;
+  }
+  @keyframes sway{
+    0%,100%{ transform: rotate(-5deg) translateY(0) }
+    50%{ transform: rotate(5deg) translateY(-18px) }
+  }
+
+  /* marquee */
+  .marquee{
+    overflow:hidden; padding: 30px 0;
+    background: linear-gradient(90deg,#ff6bcf,#a566ec,#6bc3ff,#8cf3b1,#ffcf6b,#ff6bcf);
+    background-size: 300% 100%;
+    animation: rainbowText 8s linear infinite;
+    transform: rotate(-2deg);
+    margin: 60px -40px;
+    border-top:3px solid #fff; border-bottom:3px solid #fff;
+  }
+  .marquee-track{
+    display:flex; gap: 60px; white-space:nowrap;
+    animation: marquee 22s linear infinite;
+  }
+  @keyframes marquee{
+    to{ transform: translateX(-50%) }
+  }
+  .marquee span{
+    font-family:'Fredoka', sans-serif; font-weight:700;
+    font-size: 48px; color:#fff;
+    -webkit-text-stroke: 2px rgba(67,32,121,.2);
+    display:inline-flex; align-items:center; gap:22px;
+  }
+  .marquee span::after{ content:"★"; color:#fff }
+
+  /* rainbow blob bg section */
+  .magic-section{
+    position:relative;
+    background:
+      radial-gradient(600px 400px at 20% 30%, #ffc5e8 0%, transparent 60%),
+      radial-gradient(500px 400px at 80% 70%, #bfe4ff 0%, transparent 60%),
+      linear-gradient(180deg, #f5e9ff, #e3c9ff);
+    border-radius: 60px;
+    padding: 80px 50px;
+    overflow: hidden;
+  }
+
+  .promise{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;
+    margin-top: 50px;
+  }
+  .promise .p{
+    background: rgba(255,255,255,.75); backdrop-filter: blur(10px);
+    border:2px solid #fff;
+    border-radius: 28px; padding: 28px;
+    text-align:center;
+    transition: transform .25s;
+  }
+  .promise .p:hover{ transform: translateY(-6px) }
+  .promise .icon{
+    width:72px; height:72px; margin: 0 auto 14px;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg,#ff6bcf,#a566ec);
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(165,102,236,.45);
+    color:#fff; font-size:32px;
+  }
+  .promise .p h4{
+    font-size: 22px; color: var(--lila-6); margin-bottom: 6px;
+  }
+  .promise .p p{ color: var(--lila-5); font-size:15px; line-height:1.5 }
+
+  /* newsletter */
+  .news{
+    text-align:center; padding: 80px 40px;
+    background: linear-gradient(135deg, #432079 0%, #7a3bd0 50%, #ff6bcf 100%);
+    border-radius: 50px;
+    color:#fff; position:relative; overflow:hidden;
+    box-shadow: 0 30px 80px rgba(67,32,121,.35);
+  }
+  .news::before, .news::after{
+    content:""; position:absolute; border-radius:50%;
+    background: radial-gradient(circle, rgba(255,255,255,.3), transparent 70%);
+  }
+  .news::before{ width:400px; height:400px; top:-100px; right:-100px }
+  .news::after{ width:300px; height:300px; bottom:-100px; left:-100px }
+  .news h2{ color:#fff; text-shadow: 0 4px 0 rgba(67,32,121,.4) }
+  .news p{ opacity:.9; font-size: 18px; margin: 14px auto 30px; max-width:500px }
+  .news form{
+    display:flex; gap:10px; max-width: 520px; margin: 0 auto;
+    background:#fff; padding:6px; border-radius:999px;
+    position:relative; z-index:1;
+    box-shadow: 0 20px 40px rgba(67,32,121,.3);
+  }
+  .news input{
+    flex:1; border:none; outline:none; padding: 14px 22px;
+    font-family:inherit; font-size: 16px; color:var(--ink);
+    background:transparent;
+  }
+  .news button{
+    appearance:none; border:none;
+    background: linear-gradient(135deg,#ff6bcf,#a566ec);
+    color:#fff; font-family:inherit; font-weight:600; font-size: 15px;
+    padding: 14px 26px; border-radius:999px; cursor:pointer;
+  }
+
+  footer{
+    text-align:center; padding: 50px 24px 60px; color: var(--lila-6);
+    position:relative; z-index:3;
+    font-weight:500;
+  }
+  footer .heart{
+    font-family:'Pacifico', cursive;
+    color:#ff6bcf; font-size: 22px;
+  }
+
+  /* ───── FLYING UNICORNS (scroll) ───── */
+  .flyer{
+    position: fixed;
+    left: -260px;
+    top: 0;
+    width: 180px; height: 180px;
+    pointer-events:none;
+    z-index: 4;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .flyer .wrap{
+    width:100%; height:100%;
+    animation: flap .45s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes flap{
+    0%,100%{ transform: translateY(0) rotate(-4deg) }
+    50%{ transform: translateY(-8px) rotate(4deg) }
+  }
+  .flyer .trail{
+    position:absolute; top:50%; width: 160%; height: 22px;
+    transform: translateY(-50%);
+    filter: blur(6px);
+    border-radius: 20px;
+    opacity:.8;
+  }
+  /* default: flying right — trail behind on the left, fades toward left */
+  .flyer .trail{
+    right: 70%;
+    background: linear-gradient(270deg, #ffcf6b 5%, #8cf3b1 25%, #6bc3ff 45%, #a566ec 65%, #ff6bcf 85%, transparent 100%);
+  }
+  /* flying left — trail behind on the right, fades toward right */
+  .flyer.left .trail{
+    right:auto; left: 70%;
+    background: linear-gradient(90deg, #ffcf6b 5%, #8cf3b1 25%, #6bc3ff 45%, #a566ec 65%, #ff6bcf 85%, transparent 100%);
+  }
+
+  @media (max-width: 900px){
+    .showcase{ grid-template-columns: 1fr; padding: 32px; border-radius:30px }
+    .showcase .img{ height: 300px }
+    .promise{ grid-template-columns: 1fr }
+    nav.top a:not(.cart){ display:none }
+    nav.top{ padding: 6px }
+    .marquee span{ font-size: 32px }
+  }
+</style>
+<script type='text/javascript' nonce='WBOzsmayDoswinsYbcXo/A==' src='https://claude.ai/xjtauTXmR2Gtnk0WP1w5pN9wtVluH4iKsKgOV6U1VECeCPYtNg2LnqU_KTAw6d1eQ5ySnAWIE4q6guXi3YJDzgIjLgB07ZuS7AI8L9f02xbNDbKsBSA64fLNkGVhiLIhfkLSF30uzSqNJQRknbRu6DQvYQO9GwMAEOmOixRPK9ECZdKsUFzFGMJyCEGNYGPYWJih0WKxX35UF8VrdmI3cf4YFpbNQIVJEAmiDdf3MP58Sduiw0kPosHg25fpRjAbueBhoH1G-EDuhNveVo9ETwioFdJfy-kAl5Allzg_T-tHOznFfoDwoN3wNI-5ZE51rtKKHh0_UQukpTyTrB3cCK--e3sIIlck4YOmhW2gz10DuuqBb1ImXdguOGfhNx_vyEnqAH2yiuJ-TeJM8d0pOtkK0ApRkENII-1kpBd7VuTvLkYL0HVqM2KeQ7zdXQDEbh61k_VNWBCzAHBmeXvbpoPsymc65zE2k5LcnlpOoUbNuynTrcnFqOD5ZMRaULanYj48Xo5fwoPPHbdyuxbbi1FEhPTrjQvpf8SI3ho4rLC3BIA'></script></head>
+<body>
+
+<!-- ═══ SPARKLES ═══ -->
+<div class="sparkle-layer" id="sparkleLayer"></div>
+
+<!-- ═══ FLYING UNICORNS (scroll) ═══ -->
+<div id="flyers"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="top">
+  <div class="logo">EMANA</div>
+  <a href="#peluches">Peluches</a>
+  <a href="#bolsos">Bolsos</a>
+  <a href="#magic">Magia</a>
+  <a href="#unete">Únete</a>
+  <a href="#" class="cart">🛍 Mi bolsita</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <!-- rainbow arc bg -->
+  <svg class="hero-rainbow" viewbox="0 0 1400 600" fill="none">
+    <defs>
+      <lineargradient id="rb1" x1="0" x2="1">
+        <stop offset="0" stop-color="#ff6bcf"/>
+        <stop offset=".25" stop-color="#a566ec"/>
+        <stop offset=".5" stop-color="#6bc3ff"/>
+        <stop offset=".75" stop-color="#8cf3b1"/>
+        <stop offset="1" stop-color="#ffcf6b"/>
+      </linearGradient>
+    </defs>
+    <path d="M 100 600 A 600 600 0 0 1 1300 600" stroke="url(#rb1)" stroke-width="70" fill="none" opacity=".55"/>
+    <path d="M 180 600 A 520 520 0 0 1 1220 600" stroke="#fff" stroke-width="12" fill="none" opacity=".3"/>
+  </svg>
+
+  <!-- floating clouds -->
+  <div class="cloud" style="width:140px;height:50px; top:18%; left:8%;"></div>
+  <div class="cloud" style="width:110px;height:40px; top:70%; left:14%; animation-delay:-4s"></div>
+  <div class="cloud" style="width:180px;height:60px; top:22%; right:8%; animation-delay:-8s"></div>
+  <div class="cloud" style="width:90px;height:34px; top:66%; right:18%; animation-delay:-6s"></div>
+
+  <div class="eyebrow"><span class="dot"></span> Nuevo · Colección Rainbow Magic 2026</div>
+
+  <h1 class="emana">
+    <span class="letter">E</span><span class="letter">M</span><span class="letter">A</span><span class="letter">N</span><span class="letter">A</span>
+  </h1>
+
+  <div class="tag">ENTRA A TU MUNDO MÁGICO</div>
+  <div class="sub">✨ unicornios que te abrazan ✨</div>
+
+  <p class="desc">
+    Peluches esponjositos, bolsos brillantes y toneladas de purpurina lila.
+    Cada producto es un pasaporte a un universo donde los arcoíris nunca se acaban.
+  </p>
+
+  <div class="cta-row">
+    <a href="#peluches" class="btn primary">Descubre la colección →</a>
+    <a href="#magic" class="btn ghost">✨ ¿Cómo funciona la magia?</a>
+  </div>
+
+  <!-- hero unicornio grande -->
+  <div class="hero-uni" id="heroUni"></div>
+</header>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>EMANA MAGIC</span><span>UNICORNIOS VOLADORES</span><span>PURPURINA LILA</span><span>ARCOÍRIS INFINITO</span><span>EMANA MAGIC</span><span>UNICORNIOS VOLADORES</span><span>PURPURINA LILA</span><span>ARCOÍRIS INFINITO</span>
+  </div>
+</div>
+
+<!-- ═══ PELUCHES ═══ -->
+<section id="peluches">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow-sec">✦ Nuestros peluches ✦</span>
+      <h2>Peluches <span class="accent">esponjosos</span></h2>
+      <p>Abrázalos, duerme con ellos, llévalos de viaje. Nuestros unicornios son suavecitos como una nube de algodón lila.</p>
+    </div>
+
+    <div class="grid" id="peluchesGrid"></div>
+  </div>
+</section>
+
+<!-- ═══ BOLSO SHOWCASE ═══ -->
+<section id="bolso-hero">
+  <div class="container">
+    <div class="showcase">
+      <div class="copy">
+        <span class="mini">★ EDICIÓN LIMITADA</span>
+        <h3>El bolso <em>estrella</em> de Aleja</h3>
+        <p>
+          Un unicornio 3D colgando de tu hombro. Con purpurina auténtica, crin arcoíris
+          y un bolsillo secreto para tus tesoros más mágicos.
+        </p>
+        <div class="features">
+          <span class="feat">Crin arcoíris</span>
+          <span class="feat">Purpurina real</span>
+          <span class="feat">Correa ajustable</span>
+          <span class="feat">Bolsillo secreto</span>
+        </div>
+        <a href="#bolsos" class="btn primary">Cómpralo ahora — 49€</a>
+      </div>
+      <div class="img" id="bolsoStar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOLSOS ═══ -->
+<section id="bolsos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow-sec">✦ Bolsos de unicornio ✦</span>
+      <h2>Llévate <span class="accent">la magia</span></h2>
+      <p>Bolsos, bandoleras y mini-neceseres que emanan magia por donde van.</p>
+    </div>
+    <div class="grid" id="bolsosGrid"></div>
+  </div>
+</section>
+
+<!-- ═══ MAGIC SECTION ═══ -->
+<section id="magic">
+  <div class="container">
+    <div class="magic-section">
+      <div class="section-head">
+        <span class="eyebrow-sec">✦ La promesa EMANA ✦</span>
+        <h2>Pura <span class="accent">magia garantizada</span></h2>
+      </div>
+      <div class="promise">
+        <div class="p">
+          <div class="icon">🦄</div>
+          <h4>Hecho con amor</h4>
+          <p>Cada peluche es cosido a mano por hadas profesionales con materiales super suaves.</p>
+        </div>
+        <div class="p">
+          <div class="icon">🌈</div>
+          <h4>Arcoíris garantizado</h4>
+          <p>Si no sonríes al abrirlo, te devolvemos el doble de purpurina.</p>
+        </div>
+        <div class="p">
+          <div class="icon">✨</div>
+          <h4>Envío mágico</h4>
+          <p>Llega a tu puerta en 2-3 días con una nube de confetti lila incluida.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═══ -->
+<section id="unete">
+  <div class="container">
+    <div class="news">
+      <h2>Únete al club mágico</h2>
+      <p>Recibe las novedades, ofertas exclusivas y un unicornio digital de regalo. ✨</p>
+      <form onsubmit="event.preventDefault(); this.querySelector(&#39;button&#39;).textContent=&#39;¡Mágico! ✨&#39;">
+        <input type="email" placeholder="tu@correomagico.com" required="">
+        <button type="submit">Entrar al mundo</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 EMANA — el mundo mágico de <span class="heart">Aleja 💜</span></p>
+  <p style="margin-top:6px;font-size:14px;opacity:.7">Hecho con purpurina, cariño y muchísimo lila.</p>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   UNICORN SVG (reusable)
+   ═══════════════════════════════════════════════════════════ */
+function unicorn(opts={}){
+  const {
+    body = '#ffffff',
+    mane1 = '#ff6bcf', mane2 = '#a566ec', mane3 = '#6bc3ff', mane4 = '#8cf3b1', mane5 = '#ffcf6b',
+    horn1 = '#ffe9a0', horn2 = '#ffc05a',
+    cheek = '#ffb0d9',
+    size = 320,
+    flip = false,
+    wings = false,
+  } = opts;
+  const id = Math.random().toString(36).slice(2,7);
+  return `
+  <svg viewBox="0 0 320 320" width="${size}" height="${size}" style="${flip?'transform:scaleX(-1)':''}">
+    <defs>
+      <linearGradient id="bd${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${body}"/>
+        <stop offset="1" stop-color="#efe0ff"/>
+      </linearGradient>
+      <linearGradient id="hrn${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${horn1}"/>
+        <stop offset="1" stop-color="${horn2}"/>
+      </linearGradient>
+      <linearGradient id="wg${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#e3c9ff" stop-opacity=".85"/>
+      </linearGradient>
+    </defs>
+
+    ${wings ? `
+      <g transform="translate(150 150)">
+        <ellipse cx="-30" cy="-20" rx="60" ry="30" fill="url(#wg${id})" stroke="#a566ec" stroke-width="3" transform="rotate(-18)">
+          <animateTransform attributeName="transform" type="rotate" values="-28;-10;-28" dur=".5s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="30" cy="-20" rx="60" ry="30" fill="url(#wg${id})" stroke="#a566ec" stroke-width="3" transform="rotate(18)">
+          <animateTransform attributeName="transform" type="rotate" values="28;10;28" dur=".5s" repeatCount="indefinite"/>
+        </ellipse>
+      </g>
+    ` : ''}
+
+    <!-- body -->
+    <ellipse cx="170" cy="210" rx="90" ry="60" fill="url(#bd${id})" stroke="#b48ae0" stroke-width="3"/>
+    <!-- legs -->
+    <rect x="110" y="250" width="22" height="40" rx="10" fill="url(#bd${id})" stroke="#b48ae0" stroke-width="3"/>
+    <rect x="150" y="252" width="22" height="38" rx="10" fill="url(#bd${id})" stroke="#b48ae0" stroke-width="3"/>
+    <rect x="200" y="252" width="22" height="38" rx="10" fill="url(#bd${id})" stroke="#b48ae0" stroke-width="3"/>
+    <rect x="228" y="250" width="22" height="40" rx="10" fill="url(#bd${id})" stroke="#b48ae0" stroke-width="3"/>
+
+    <!-- tail -->
+    <path d="M 95 200 Q 50 180 55 230 Q 60 260 95 240 Z" fill="${mane1}"/>
+    <path d="M 92 210 Q 55 200 60 240 Q 68 262 95 245 Z" fill="${mane2}"/>
+    <path d="M 90 220 Q 60 220 68 248 Q 78 258 95 250 Z" fill="${mane3}"/>
+
+    <!-- head -->
+    <ellipse cx="110" cy="140" rx="55" ry="58" fill="url(#bd${id})" stroke="#b48ae0" stroke-width="3"/>
+    <!-- ear -->
+    <path d="M 80 90 Q 78 70 98 82 Z" fill="url(#bd${id})" stroke="#b48ae0" stroke-width="2.5"/>
+    <path d="M 82 88 Q 84 78 92 86 Z" fill="${mane1}" opacity=".7"/>
+
+    <!-- horn -->
+    <path d="M 115 50 L 130 100 L 100 100 Z" fill="url(#hrn${id})" stroke="#d59a28" stroke-width="2"/>
+    <path d="M 108 70 L 122 70" stroke="#d59a28" stroke-width="2" opacity=".6"/>
+    <path d="M 110 85 L 120 85" stroke="#d59a28" stroke-width="2" opacity=".6"/>
+
+    <!-- mane -->
+    <path d="M 70 100 Q 50 130 80 160 Q 90 130 95 105 Z" fill="${mane1}"/>
+    <path d="M 82 95 Q 62 125 90 150 Q 100 120 105 100 Z" fill="${mane2}"/>
+    <path d="M 95 90 Q 80 120 100 140 Q 112 115 115 95 Z" fill="${mane3}"/>
+    <path d="M 108 88 Q 95 115 115 130 Q 122 110 125 92 Z" fill="${mane4}"/>
+    <path d="M 120 88 Q 110 105 125 120 Q 132 105 134 92 Z" fill="${mane5}"/>
+
+    <!-- back mane -->
+    <path d="M 150 160 Q 160 135 175 145 Q 180 170 170 185 Z" fill="${mane1}"/>
+    <path d="M 170 155 Q 185 135 195 150 Q 190 175 180 185 Z" fill="${mane2}"/>
+    <path d="M 190 158 Q 205 140 210 158 Q 205 180 192 185 Z" fill="${mane3}"/>
+
+    <!-- muzzle -->
+    <ellipse cx="75" cy="158" rx="18" ry="14" fill="#fff" stroke="#b48ae0" stroke-width="2"/>
+    <circle cx="70" cy="156" r="2.5" fill="#6b3fb0"/>
+
+    <!-- eye -->
+    <ellipse cx="112" cy="138" rx="8" ry="11" fill="#2a0f5f"/>
+    <circle cx="115" cy="133" r="3" fill="#fff"/>
+    <circle cx="110" cy="142" r="1.8" fill="#fff"/>
+    <path d="M 100 122 Q 112 116 124 122" stroke="#2a0f5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- cheek -->
+    <ellipse cx="95" cy="160" rx="8" ry="5" fill="${cheek}" opacity=".8"/>
+
+    <!-- sparkles -->
+    <circle cx="230" cy="160" r="3" fill="#fff"/>
+    <circle cx="250" cy="190" r="2" fill="#fff"/>
+    <circle cx="210" cy="140" r="2" fill="#fff"/>
+  </svg>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BAG SVG
+   ═══════════════════════════════════════════════════════════ */
+function bag(opts={}){
+  const {
+    body='#f5d5ff', strap='#a566ec',
+    accent1='#ff6bcf', accent2='#6bc3ff', accent3='#8cf3b1',
+    size=280, variant='classic',
+  } = opts;
+  const id = Math.random().toString(36).slice(2,7);
+
+  if(variant==='mini'){
+    return `
+    <svg viewBox="0 0 260 260" width="${size}" height="${size}">
+      <defs>
+        <linearGradient id="bg${id}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${body}"/>
+          <stop offset="1" stop-color="#d9b8ff"/>
+        </linearGradient>
+      </defs>
+      <path d="M 80 60 Q 80 30 130 30 Q 180 30 180 60" stroke="${strap}" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <rect x="70" y="60" width="120" height="130" rx="26" fill="url(#bg${id})" stroke="#a566ec" stroke-width="3"/>
+      <circle cx="130" cy="120" r="32" fill="#fff" stroke="#a566ec" stroke-width="2.5"/>
+      <path d="M 130 90 L 138 112 L 122 112 Z" fill="#ffc05a" stroke="#d59a28" stroke-width="1.5"/>
+      <circle cx="126" cy="122" r="2" fill="#2a0f5f"/>
+      <circle cx="134" cy="122" r="2" fill="#2a0f5f"/>
+      <path d="M 123 132 Q 130 138 137 132" stroke="#2a0f5f" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="90" cy="175" r="3" fill="${accent1}"/>
+      <circle cx="170" cy="175" r="3" fill="${accent2}"/>
+      <circle cx="130" cy="180" r="3" fill="${accent3}"/>
+    </svg>`;
+  }
+
+  if(variant==='tote'){
+    return `
+    <svg viewBox="0 0 280 280" width="${size}" height="${size}">
+      <defs>
+        <linearGradient id="tt${id}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${body}"/>
+          <stop offset="1" stop-color="#c99bff"/>
+        </linearGradient>
+      </defs>
+      <path d="M 95 70 Q 95 30 140 30 Q 185 30 185 70" stroke="${strap}" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M 60 75 L 220 75 L 210 230 Q 210 245 195 245 L 85 245 Q 70 245 70 230 Z" fill="url(#tt${id})" stroke="#a566ec" stroke-width="3"/>
+      <!-- rainbow stripe -->
+      <rect x="70" y="150" width="140" height="8" fill="${accent1}"/>
+      <rect x="70" y="158" width="140" height="8" fill="#ffb584"/>
+      <rect x="70" y="166" width="140" height="8" fill="${accent3}"/>
+      <rect x="70" y="174" width="140" height="8" fill="${accent2}"/>
+      <!-- horn on bag -->
+      <path d="M 140 100 L 152 140 L 128 140 Z" fill="#ffc05a" stroke="#d59a28" stroke-width="2"/>
+      <circle cx="140" cy="210" r="3" fill="${accent1}"/>
+      <circle cx="155" cy="215" r="2" fill="${accent2}"/>
+      <circle cx="125" cy="215" r="2" fill="${accent3}"/>
+    </svg>`;
+  }
+
+  /* classic: big star bolso */
+  return `
+  <svg viewBox="0 0 380 380" width="${size}" height="${size}">
+    <defs>
+      <linearGradient id="sb${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset=".5" stop-color="${body}"/>
+        <stop offset="1" stop-color="#c99bff"/>
+      </linearGradient>
+      <linearGradient id="mane${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${accent1}"/>
+        <stop offset=".5" stop-color="#a566ec"/>
+        <stop offset="1" stop-color="${accent2}"/>
+      </linearGradient>
+    </defs>
+    <!-- strap -->
+    <path d="M 110 120 Q 100 40 190 40 Q 280 40 270 120" stroke="${strap}" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- body -->
+    <path d="M 80 130 L 300 130 Q 315 130 313 150 L 300 300 Q 298 320 278 320 L 102 320 Q 82 320 80 300 L 67 150 Q 65 130 80 130 Z" fill="url(#sb${id})" stroke="#a566ec" stroke-width="4"/>
+    <!-- 3D unicorn face on bag -->
+    <ellipse cx="190" cy="225" rx="65" ry="55" fill="#fff" stroke="#a566ec" stroke-width="3"/>
+    <!-- mane tufts -->
+    <path d="M 130 200 Q 115 175 135 165 Q 145 180 150 200 Z" fill="url(#mane${id})"/>
+    <path d="M 150 185 Q 145 160 170 158 Q 170 178 170 198 Z" fill="${accent1}"/>
+    <path d="M 170 180 Q 175 155 195 160 Q 192 180 190 200 Z" fill="${accent2}"/>
+    <path d="M 195 175 Q 205 155 225 168 Q 215 185 210 200 Z" fill="${accent3}"/>
+    <path d="M 220 180 Q 240 168 250 190 Q 235 200 225 205 Z" fill="#ffcf6b"/>
+    <!-- horn -->
+    <path d="M 190 130 L 205 185 L 175 185 Z" fill="#ffc05a" stroke="#d59a28" stroke-width="2.5"/>
+    <path d="M 183 155 L 198 155" stroke="#d59a28" stroke-width="2" opacity=".6"/>
+    <!-- eyes -->
+    <ellipse cx="172" cy="230" rx="6" ry="9" fill="#2a0f5f"/>
+    <ellipse cx="208" cy="230" rx="6" ry="9" fill="#2a0f5f"/>
+    <circle cx="174" cy="226" r="2" fill="#fff"/>
+    <circle cx="210" cy="226" r="2" fill="#fff"/>
+    <!-- cheeks -->
+    <ellipse cx="155" cy="248" rx="10" ry="6" fill="#ffb0d9"/>
+    <ellipse cx="225" cy="248" rx="10" ry="6" fill="#ffb0d9"/>
+    <!-- smile -->
+    <path d="M 180 258 Q 190 266 200 258" stroke="#2a0f5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- sparkles -->
+    <g fill="#fff">
+      <circle cx="110" cy="170" r="3"/>
+      <circle cx="280" cy="180" r="3"/>
+      <circle cx="120" cy="280" r="2.5"/>
+      <circle cx="270" cy="290" r="2.5"/>
+    </g>
+  </svg>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RENDER PELUCHES
+   ═══════════════════════════════════════════════════════════ */
+const peluches = [
+  { name:'Luna',   sub:'Peluche clásico — 25 cm', price:'29€', badge:'TOP', badgeCls:'', mane:['#ff6bcf','#a566ec','#6bc3ff','#8cf3b1','#ffcf6b'], bg1:'#ffe1f6', bg2:'#e9ccff' },
+  { name:'Estrella',sub:'Peluche XL — 40 cm',    price:'45€', badge:'NUEVO', badgeCls:'pink', mane:['#a566ec','#6bc3ff','#8cf3b1','#ffcf6b','#ff6bcf'], bg1:'#e9ccff', bg2:'#bfe4ff' },
+  { name:'Nube',   sub:'Mini peluche — 15 cm',   price:'19€', badge:'', badgeCls:'', mane:['#8cf3b1','#ffcf6b','#ff6bcf','#a566ec','#6bc3ff'], bg1:'#d0fae3', bg2:'#fff6c5' },
+  { name:'Galaxia',sub:'Peluche brillante — 30 cm', price:'35€', badge:'MAGIC', badgeCls:'blue', mane:['#6bc3ff','#a566ec','#ff6bcf','#ffcf6b','#8cf3b1'], bg1:'#bfe4ff', bg2:'#e9ccff' },
+];
+
+const peluchesGrid = document.getElementById('peluchesGrid');
+peluches.forEach(p=>{
+  const el = document.createElement('div');
+  el.className='card';
+  el.style.setProperty('--bg1', p.bg1);
+  el.style.setProperty('--bg2', p.bg2);
+  el.innerHTML = `
+    ${p.badge?`<span class="badge ${p.badgeCls}">${p.badge}</span>`:''}
+    <div class="img">${unicorn({size:220, mane1:p.mane[0], mane2:p.mane[1], mane3:p.mane[2], mane4:p.mane[3], mane5:p.mane[4]})}</div>
+    <h3>${p.name}</h3>
+    <div class="sub">${p.sub}</div>
+    <div class="foot">
+      <div class="price">${p.price}</div>
+      <button class="buy">Añadir ✨</button>
+    </div>
+  `;
+  peluchesGrid.appendChild(el);
+});
+
+/* BOLSOS */
+const bolsos = [
+  { name:'Bolso Arcoíris', sub:'Bandolera — edición estrella', price:'49€', badge:'ESTRELLA', badgeCls:'pink', variant:'classic', body:'#f5d5ff', bg1:'#ffe1f6', bg2:'#e9ccff' },
+  { name:'Mini Luna',      sub:'Mini bolso redondo',           price:'29€', badge:'NUEVO', badgeCls:'', variant:'mini', body:'#ffd1f4', bg1:'#ffe1f6', bg2:'#fff6c5' },
+  { name:'Tote Rainbow',   sub:'Tote con rayas arcoíris',      price:'39€', badge:'', badgeCls:'', variant:'tote', body:'#e3c9ff', bg1:'#e9ccff', bg2:'#bfe4ff' },
+  { name:'Bolso Estrella', sub:'Con purpurina brillante',      price:'45€', badge:'MAGIC', badgeCls:'blue', variant:'classic', body:'#d9e6ff', bg1:'#bfe4ff', bg2:'#e9ccff' },
+];
+const bolsosGrid = document.getElementById('bolsosGrid');
+bolsos.forEach(b=>{
+  const el = document.createElement('div');
+  el.className='card';
+  el.style.setProperty('--bg1', b.bg1);
+  el.style.setProperty('--bg2', b.bg2);
+  el.innerHTML = `
+    ${b.badge?`<span class="badge ${b.badgeCls}">${b.badge}</span>`:''}
+    <div class="img">${bag({size:220, body:b.body, variant:b.variant})}</div>
+    <h3>${b.name}</h3>
+    <div class="sub">${b.sub}</div>
+    <div class="foot">
+      <div class="price">${b.price}</div>
+      <button class="buy">Añadir ✨</button>
+    </div>
+  `;
+  bolsosGrid.appendChild(el);
+});
+
+/* HERO unicorn + bolso star */
+document.getElementById('heroUni').innerHTML = unicorn({size:320, wings:true});
+document.getElementById('bolsoStar').innerHTML = bag({size:380, body:'#ffd1f4', variant:'classic'});
+
+/* ═══════════════════════════════════════════════════════════
+   SPARKLES
+   ═══════════════════════════════════════════════════════════ */
+const sparkleLayer = document.getElementById('sparkleLayer');
+for(let i=0;i<30;i++){
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.left = Math.random()*100 + '%';
+  s.style.top = Math.random()*100 + '%';
+  s.style.animationDelay = (Math.random()*3) + 's';
+  s.style.animationDuration = (2 + Math.random()*3) + 's';
+  s.style.transform = `scale(${0.4+Math.random()*0.8})`;
+  sparkleLayer.appendChild(s);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FLYING UNICORNS ON SCROLL
+   ═══════════════════════════════════════════════════════════ */
+const flyersRoot = document.getElementById('flyers');
+let lastY = window.scrollY;
+let flyerCooldown = 0;
+let flyerIdx = 0;
+
+function spawnFlyer(dir = 1){
+  const flyer = document.createElement('div');
+  flyer.className = 'flyer' + (dir < 0 ? ' left' : '');
+  const size = 100 + Math.random()*90;
+  flyer.style.width = size+'px';
+  flyer.style.height = size+'px';
+  const top = 10 + Math.random()*70;
+  flyer.style.top = top+'vh';
+
+  const manes = [
+    ['#ff6bcf','#a566ec','#6bc3ff','#8cf3b1','#ffcf6b'],
+    ['#a566ec','#6bc3ff','#8cf3b1','#ffcf6b','#ff6bcf'],
+    ['#8cf3b1','#ffcf6b','#ff6bcf','#a566ec','#6bc3ff'],
+    ['#6bc3ff','#ff6bcf','#a566ec','#ffcf6b','#8cf3b1'],
+  ];
+  const m = manes[flyerIdx++ % manes.length];
+
+  flyer.innerHTML = `<div class="trail"></div><div class="wrap">${unicorn({
+    size: size, wings:true, flip: dir<0,
+    mane1:m[0], mane2:m[1], mane3:m[2], mane4:m[3], mane5:m[4]
+  })}</div>`;
+
+  flyersRoot.appendChild(flyer);
+
+  // animate across
+  const duration = 2600 + Math.random()*1200;
+  const startX = dir>0 ? -size-60 : window.innerWidth + 60;
+  const endX   = dir>0 ? window.innerWidth + 60 : -size-60;
+  flyer.style.left = '0px';
+  flyer.style.transform = `translate(${startX}px, 0)`;
+  flyer.style.opacity = '1';
+
+  const startT = performance.now();
+  function step(t){
+    const k = Math.min(1, (t-startT)/duration);
+    const x = startX + (endX-startX)*k;
+    const y = Math.sin(k*Math.PI*2) * 30;  // wavy motion
+    flyer.style.transform = `translate(${x}px, ${y}px)`;
+    flyer.style.opacity = String(k<.15 ? k/.15 : k>.85 ? (1-k)/.15 : 1);
+    if(k<1) requestAnimationFrame(step);
+    else flyer.remove();
+  }
+  requestAnimationFrame(step);
+}
+
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  const delta = y - lastY;
+  lastY = y;
+  if(Math.abs(delta) < 60) return;
+  if(flyerCooldown > performance.now()) return;
+  flyerCooldown = performance.now() + 450;
+  spawnFlyer(delta > 0 ? 1 : -1);
+}, { passive:true });
+
+// one flyer on load for the vibe
+setTimeout(()=>spawnFlyer(1), 900);
+setTimeout(()=>spawnFlyer(-1), 2100);
+
+</script>
+</body>
+</html>
